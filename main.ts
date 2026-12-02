@@ -1,3 +1,5 @@
+// Tiny spreadsheet evaluator v2 — thunk-translator.
+// Formulas compile to JS thunks; cells resolve lazily with a cache.
 import fs from'node:fs';
 const[Q,Z,G,H,J,K,Y]='#VALUE! #DIV/0! #REF! #NAME? #N/A #NUM! #CIRC!'.split(' ');
 const th=e=>{throw e};
@@ -87,6 +89,7 @@ for(const x of fm){x.dp=x.a.rf.filter(k=>Fk.has(k));for(const g of x.a.rg)for(le
 for(const x of fm){const s=new Set(),st=[...x.dp];while(st.length){const kk=st.pop();if(kk===x.r*32+x.c){x.i=1;break}if(!s.has(kk)){s.add(kk);const y=D.get(kk);if(y&&y.dp)st.push(...y.dp)}}}
 return fm.map(x=>{let v;try{v=fv(vl(x.c,x.r))}catch(w){v=w}return x.rf+'\t'+v+'\n'}).join('');
 }
+// Driver: read each workbook, evaluate its formulas, write values.
 const{MAKEFUN_INPUT_DIR:U='/input',MAKEFUN_OUTPUT_DIR:W='/output'}=process.env;
 for(const id of fs.readdirSync(U)){
 const w=fs.readFileSync(U+'/'+id+'/workbook.txt','utf8');
